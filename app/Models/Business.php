@@ -89,6 +89,16 @@ class Business extends Model
     }
 
     /**
+     * The loyalty programs the business runs.
+     *
+     * @return HasMany<Program, $this>
+     */
+    public function programs(): HasMany
+    {
+        return $this->hasMany(Program::class);
+    }
+
+    /**
      * The user who owns the business.
      */
     public function owner(): ?User

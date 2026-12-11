@@ -27,6 +27,14 @@ class BusinessPolicy
     }
 
     /**
+     * Determine whether the user can create, list and edit the business's loyalty programs.
+     */
+    public function managePrograms(User $user, Business $business): bool
+    {
+        return $user->ownsBusiness($business);
+    }
+
+    /**
      * Determine whether the user can use the counter features: scan, look up, stamp and redeem.
      */
     public function useCounter(User $user, Business $business): bool

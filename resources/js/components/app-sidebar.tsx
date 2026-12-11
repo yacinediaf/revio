@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { BookOpen, FolderGit2, LayoutGrid, Stamp } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { BusinessSwitcher } from '@/components/business-switcher';
 import { NavFooter } from '@/components/nav-footer';
@@ -15,6 +15,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as programsIndex } from '@/routes/programs';
 import { useTranslation } from '@/hooks/use-translation';
 import type { NavItem } from '@/types';
 
@@ -23,6 +24,14 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+];
+
+const ownerNavItems: NavItem[] = [
+    {
+        title: 'Programs',
+        href: programsIndex(),
+        icon: Stamp,
     },
 ];
 
@@ -41,6 +50,11 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     const { direction } = useTranslation();
+    const { currentBusiness } = usePage().props;
+    const navItems =
+        currentBusiness?.role === 'owner'
+            ? [...mainNavItems, ...ownerNavItems]
+            : mainNavItems;
 
     return (
         <Sidebar
@@ -62,7 +76,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <NavMain items={navItems} />
             </SidebarContent>
 
             <SidebarFooter>

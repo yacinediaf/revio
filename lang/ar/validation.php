@@ -40,6 +40,7 @@ return [
     'exists' => 'القيمة المحددة في :attribute غير صالحة.',
     'file' => 'يجب أن يكون حقل :attribute ملفًا.',
     'filled' => 'يجب أن يحتوي حقل :attribute على قيمة.',
+    'hex_color' => 'يجب أن يكون حقل :attribute لونًا سداسيًا عشريًا صالحًا.',
     'image' => 'يجب أن يكون حقل :attribute صورة.',
     'in' => 'القيمة المحددة في :attribute غير صالحة.',
     'integer' => 'يجب أن يكون حقل :attribute عددًا صحيحًا.',
