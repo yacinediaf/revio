@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Support\Wallet\NullWalletPassDriver;
-use App\Support\Wallet\WalletPassDriver;
+use App\Services\Wallet\NullWalletPassDriver;
+use App\Services\Wallet\WalletPassDriver;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;

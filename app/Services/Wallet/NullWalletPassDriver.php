@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Wallet;
+namespace App\Services\Wallet;
 
 use App\Models\Enrollment;
 use App\Models\Program;

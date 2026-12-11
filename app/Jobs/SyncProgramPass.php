@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\Program;
-use App\Support\Wallet\WalletPassDriver;
+use App\Services\Wallet\WalletPassDriver;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Foundation\Queue\Queueable;
 

@@ -4,7 +4,7 @@ namespace App\Jobs;
 
 use App\Enums\Wallet;
 use App\Models\Enrollment;
-use App\Support\Wallet\WalletPassDriver;
+use App\Services\Wallet\WalletPassDriver;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Foundation\Queue\Queueable;
 

@@ -4,7 +4,7 @@ namespace Tests\Fakes;
 
 use App\Models\Enrollment;
 use App\Models\Program;
-use App\Support\Wallet\WalletPassDriver;
+use App\Services\Wallet\WalletPassDriver;
 use PHPUnit\Framework\Assert;
 
 /**
