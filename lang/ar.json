@@ -257,5 +257,17 @@
     "Your email address is unverified.": "لم يتم التحقق من بريدك الإلكتروني.",
     "Your join page and posters use this language by default.": "تستخدم صفحة الانضمام والملصقات هذه اللغة افتراضيًا.",
     "Your loyalty card lives on your phone. Scan this code with your phone camera to get it.": "بطاقة الولاء الخاصة بك تكون على هاتفك. امسح هذا الرمز بكاميرا هاتفك للحصول عليها.",
-    "Your loyalty cards and customers are grouped under your business.": "تُجمَع بطاقات الولاء وعملاؤك ضمن نشاطك التجاري."
+    "Your loyalty cards and customers are grouped under your business.": "تُجمَع بطاقات الولاء وعملاؤك ضمن نشاطك التجاري.",
+    "Counter": "الكاونتر",
+    "Look a customer up by the phone number they give you, then stamp or redeem their card": "ابحث عن العميل برقم الهاتف الذي يعطيك إياه، ثم أضف طابعًا إلى بطاقته أو سلّمه مكافأته",
+    "Look up": "بحث",
+    "No customer has this phone number.": "لا يوجد عميل بهذا الرقم.",
+    "This customer has no cards yet.": "ليس لدى هذا العميل أي بطاقة بعد.",
+    "Add stamp": "إضافة طابع",
+    "Redeem reward": "تسليم المكافأة",
+    "Can be stamped again at :time": "يمكن إضافة طابع مجددًا عند :time",
+    "Stamp added.": "تمت إضافة الطابع.",
+    "Reward redeemed.": "تم تسليم المكافأة.",
+    "This card was stamped recently. It can be stamped again in :time.": "أُضيف طابع إلى هذه البطاقة مؤخرًا. يمكن إضافة طابع مجددًا بعد :time.",
+    "This card does not have enough stamps for the reward yet.": "لا تحتوي هذه البطاقة على طوابع كافية للمكافأة بعد."
 }

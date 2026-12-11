@@ -257,5 +257,17 @@
     "Your email address is unverified.": "Votre adresse e-mail n'est pas vérifiée.",
     "Your join page and posters use this language by default.": "Votre page d'inscription et vos affiches utilisent cette langue par défaut.",
     "Your loyalty card lives on your phone. Scan this code with your phone camera to get it.": "Votre carte de fidélité se trouve sur votre téléphone. Scannez ce code avec l'appareil photo de votre téléphone pour l'obtenir.",
-    "Your loyalty cards and customers are grouped under your business.": "Vos cartes de fidélité et vos clients sont regroupés sous votre entreprise."
+    "Your loyalty cards and customers are grouped under your business.": "Vos cartes de fidélité et vos clients sont regroupés sous votre entreprise.",
+    "Counter": "Comptoir",
+    "Look a customer up by the phone number they give you, then stamp or redeem their card": "Recherchez un client par le numéro de téléphone qu'il vous donne, puis tamponnez sa carte ou remettez sa récompense",
+    "Look up": "Rechercher",
+    "No customer has this phone number.": "Aucun client n'a ce numéro de téléphone.",
+    "This customer has no cards yet.": "Ce client n'a pas encore de carte.",
+    "Add stamp": "Ajouter un tampon",
+    "Redeem reward": "Remettre la récompense",
+    "Can be stamped again at :time": "Peut être tamponnée à nouveau à :time",
+    "Stamp added.": "Tampon ajouté.",
+    "Reward redeemed.": "Récompense remise.",
+    "This card was stamped recently. It can be stamped again in :time.": "Cette carte a été tamponnée récemment. Elle pourra être tamponnée à nouveau dans :time.",
+    "This card does not have enough stamps for the reward yet.": "Cette carte n'a pas encore assez de tampons pour la récompense."
 }

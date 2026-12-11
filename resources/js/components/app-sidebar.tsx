@@ -1,5 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Stamp } from 'lucide-react';
+import {
+    BookOpen,
+    FolderGit2,
+    LayoutGrid,
+    ScanLine,
+    Stamp,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { BusinessSwitcher } from '@/components/business-switcher';
 import { NavFooter } from '@/components/nav-footer';
@@ -15,6 +21,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { show as counter } from '@/routes/counter';
 import { index as programsIndex } from '@/routes/programs';
 import { useTranslation } from '@/hooks/use-translation';
 import type { NavItem } from '@/types';
@@ -24,6 +31,11 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Counter',
+        href: counter(),
+        icon: ScanLine,
     },
 ];
 

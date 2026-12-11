@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\CounterController;
 use App\Http\Controllers\CurrentBusinessController;
 use App\Http\Controllers\InvitationAcceptanceController;
 use App\Http\Controllers\JoinController;
@@ -36,6 +37,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware(EnsureCurrentBusiness::class)->group(function () {
         Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
+        Route::get('counter', [CounterController::class, 'show'])->name('counter.show');
+        Route::post('counter/enrollments/{enrollment}/stamp', [CounterController::class, 'stamp'])->name('counter.stamp');
+        Route::post('counter/enrollments/{enrollment}/redeem', [CounterController::class, 'redeem'])->name('counter.redeem');
 
         Route::resource('programs', ProgramController::class)->only(['index', 'create', 'store', 'edit', 'update']);
         Route::get('programs/{program}/qr.{format}', [ProgramQrCodeController::class, 'show'])->name('programs.qr');

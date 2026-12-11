@@ -56,3 +56,20 @@ export type JoinedCard = {
     progress: string;
     wallet: Wallet;
 };
+
+export type CounterEnrollment = {
+    id: number;
+    program_name: string;
+    stamps: number;
+    stamps_required: number;
+    progress: string;
+    reward_ready: boolean;
+    archived: boolean;
+    next_stamp_at: string | null;
+};
+
+export type CounterCustomer = {
+    full_name: string;
+    phone: string;
+    enrollments: CounterEnrollment[];
+};

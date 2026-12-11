@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+use App\Enums\Locale;
 use App\Enums\Wallet;
 use App\Enums\WalletStatus;
+use Carbon\CarbonInterface;
 use Database\Factories\EnrollmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -26,6 +30,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $updated_at
  * @property-read Customer $customer
  * @property-read Program $program
+ * @property-read Collection<int, LoyaltyEvent> $events
  */
 #[Fillable(['program_id', 'wallet'])]
 class Enrollment extends Model
@@ -78,5 +83,41 @@ class Enrollment extends Model
     public function program(): BelongsTo
     {
         return $this->belongsTo(Program::class);
+    }
+
+    /**
+     * The card's history of stamps and redemptions.
+     *
+     * @return HasMany<LoyaltyEvent, $this>
+     */
+    public function events(): HasMany
+    {
+        return $this->hasMany(LoyaltyEvent::class);
+    }
+
+    /**
+     * The line the pass shows about the customer's progress, in the given locale.
+     */
+    public function progressText(Locale $locale): string
+    {
+        return $this->program->type->strategy()->progressText($this->program, $this->stamps, $locale);
+    }
+
+    /**
+     * Determine whether the customer has collected enough to claim the reward.
+     */
+    public function isRewardReady(): bool
+    {
+        return $this->program->type->strategy()->isRewardReady($this->program, $this->stamps);
+    }
+
+    /**
+     * When the card can be stamped again, or null when the program's cooldown is already over.
+     */
+    public function nextStampAvailableAt(): ?CarbonInterface
+    {
+        $availableAt = $this->last_stamped_at?->addMinutes($this->program->stamp_cooldown_minutes);
+
+        return $availableAt !== null && $availableAt->isFuture() ? $availableAt : null;
     }
 }
