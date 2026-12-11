@@ -3,6 +3,7 @@
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\CurrentBusinessController;
 use App\Http\Controllers\InvitationAcceptanceController;
+use App\Http\Controllers\JoinController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ProgramPosterController;
@@ -23,6 +24,10 @@ Route::get('invitations/{invitation:token}', [InvitationAcceptanceController::cl
 Route::post('invitations/{invitation:token}/accept', [InvitationAcceptanceController::class, 'store'])
     ->middleware('auth')
     ->name('invitations.accept');
+
+Route::get('join/{program:slug}', [JoinController::class, 'show'])->name('join.show');
+Route::post('join/{program:slug}', [JoinController::class, 'store'])->middleware('throttle:join')->name('join.store');
+Route::get('join/{program:slug}/card', [JoinController::class, 'card'])->name('join.card');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('businesses/create', [BusinessController::class, 'create'])->name('businesses.create');

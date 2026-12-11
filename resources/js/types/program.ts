@@ -37,3 +37,22 @@ export type BusinessBranding = {
     name: string;
     logo_url: string | null;
 };
+
+export type JoinProgramSummary = {
+    slug: string;
+    business_name: string;
+    logo_url: string | null;
+    name: string;
+    reward_text: string;
+    background_color: string;
+    stamps_required: number;
+};
+
+export type Wallet = 'google' | 'none';
+
+export type JoinedCard = {
+    customer_name: string;
+    stamps: number;
+    progress: string;
+    wallet: Wallet;
+};
