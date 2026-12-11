@@ -96,3 +96,14 @@ test('server messages are written in the active locale', function () {
         ->post(route('login.store'), ['email' => $user->email, 'password' => 'wrong-password'])
         ->assertSessionHasErrors(['email' => 'بيانات الاعتماد هذه غير مطابقة لسجلاتنا.']);
 });
+
+test('users keep their saved locale on the settings pages', function () {
+    $user = User::factory()->create(['locale' => 'ar']);
+
+    $this->actingAs($user)
+        ->withHeader('Accept-Language', 'en-US')
+        ->get(route('profile.edit'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('locale', 'ar')
+            ->where('direction', 'rtl'));
+});
