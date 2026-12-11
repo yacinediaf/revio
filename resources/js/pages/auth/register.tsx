@@ -12,9 +12,10 @@ import { useTranslation } from '@/hooks/use-translation';
 
 type Props = {
     passwordRules: string;
+    invitationEmail: string | null;
 };
 
-export default function Register({ passwordRules }: Props) {
+export default function Register({ passwordRules, invitationEmail }: Props) {
     const { t } = useTranslation();
     return (
         <>
@@ -57,6 +58,7 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={2}
                                     autoComplete="email"
                                     name="email"
+                                    defaultValue={invitationEmail ?? undefined}
                                     placeholder="email@example.com"
                                 />
                                 <InputError message={errors.email} />

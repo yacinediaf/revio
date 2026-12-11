@@ -11,6 +11,7 @@ import { edit as editBusiness } from '@/routes/business';
 import { edit as editLanguage } from '@/routes/language';
 import { edit } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
+import { index as staffIndex } from '@/routes/staff';
 import type { NavItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
@@ -40,6 +41,11 @@ const ownerNavItems: NavItem[] = [
     {
         title: 'Business',
         href: editBusiness(),
+        icon: null,
+    },
+    {
+        title: 'Staff',
+        href: staffIndex(),
         icon: null,
     },
 ];
