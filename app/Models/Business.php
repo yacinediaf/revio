@@ -99,6 +99,16 @@ class Business extends Model
     }
 
     /**
+     * The customers who joined one of the business's programs.
+     *
+     * @return HasMany<Customer, $this>
+     */
+    public function customers(): HasMany
+    {
+        return $this->hasMany(Customer::class);
+    }
+
+    /**
      * The user who owns the business.
      */
     public function owner(): ?User
