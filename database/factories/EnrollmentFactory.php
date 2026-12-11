@@ -37,9 +37,9 @@ class EnrollmentFactory extends Factory
      */
     public function full(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'stamps' => Program::query()->whereKey($attributes['program_id'])->firstOrFail()->stamps_required,
-        ]);
+        return $this->afterMaking(function (Enrollment $enrollment): void {
+            $enrollment->stamps = $enrollment->program->stamps_required;
+        });
     }
 
     /**
