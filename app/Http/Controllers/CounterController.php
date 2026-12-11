@@ -72,14 +72,6 @@ class CounterController extends Controller
     }
 
     /**
-     * Treat a card of another business as missing, as the counter works in the current business.
-     */
-    private function ensureEnrollmentOfCurrentBusiness(Request $request, Enrollment $enrollment): void
-    {
-        abort_unless($enrollment->program->business_id === $request->user()->currentBusiness()?->id, 404);
-    }
-
-    /**
      * The customer and their cards, as the counter shows them in the active locale.
      *
      * @return array{full_name: string, phone: string, enrollments: array<int, array{id: int, program_name: string, stamps: int, stamps_required: int, progress: string, reward_ready: bool, archived: bool, next_stamp_at: string|null}>}

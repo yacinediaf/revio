@@ -143,6 +143,7 @@ test('a card stamped within the cooldown is refused with the time left', functio
 });
 
 test('a card can be stamped again once the cooldown is over', function () {
+    $this->freezeSecond();
     $program = Program::factory()->create(['stamp_cooldown_minutes' => 60]);
     $enrollment = Enrollment::factory()->for($program)->create(['stamps' => 3, 'last_stamped_at' => now()->subMinutes(60)]);
 

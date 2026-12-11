@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Enums\Locale;
+use App\Enums\LoyaltyEventType;
 use App\Enums\Wallet;
 use App\Enums\WalletStatus;
+use App\Jobs\SyncEnrollmentPass;
 use Carbon\CarbonInterface;
 use Database\Factories\EnrollmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -25,7 +27,7 @@ use Illuminate\Support\Str;
  * @property Wallet $wallet
  * @property WalletStatus $wallet_status
  * @property string|null $google_object_id
- * @property Carbon|null $last_stamped_at
+ * @property CarbonInterface|null $last_stamped_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Customer $customer
@@ -93,6 +95,23 @@ class Enrollment extends Model
     public function events(): HasMany
     {
         return $this->hasMany(LoyaltyEvent::class);
+    }
+
+    /**
+     * Change the card's balance on behalf of the member of staff, log it in the card's history
+     * and queue the update of the pass. Callers lock the card first.
+     */
+    public function record(LoyaltyEventType $type, int $delta, User $actor): void
+    {
+        $this->forceFill(['stamps' => $this->stamps + $delta])->save();
+
+        $this->events()->create([
+            'user_id' => $actor->id,
+            'type' => $type,
+            'delta' => $delta,
+        ]);
+
+        SyncEnrollmentPass::dispatch($this);
     }
 
     /**

@@ -3,7 +3,6 @@
 namespace App\Actions;
 
 use App\Enums\LoyaltyEventType;
-use App\Jobs\SyncEnrollmentPass;
 use App\Models\Enrollment;
 use App\Models\User;
 use Carbon\CarbonInterval;
@@ -13,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 class AddStamp
 {
     /**
-     * Give the card a stamp for the customer's visit, on behalf of the member of staff, and update
+     * Give the card the stamp the customer's visit earns, on behalf of the member of staff, and update
      * the pass. A card stamped less than the program's cooldown ago is refused, so that one visit
      * earns one stamp; the card is locked meanwhile, so two quick taps cannot both get through.
      *
@@ -36,18 +35,12 @@ class AddStamp
                 ]);
             }
 
-            $enrollment->forceFill([
-                'stamps' => $enrollment->stamps + 1,
-                'last_stamped_at' => now(),
-            ])->save();
-
-            $enrollment->events()->create([
-                'user_id' => $actor->id,
-                'type' => LoyaltyEventType::Stamp,
-                'delta' => 1,
-            ]);
-
-            SyncEnrollmentPass::dispatch($enrollment);
+            $enrollment->last_stamped_at = now();
+            $enrollment->record(
+                LoyaltyEventType::Stamp,
+                $enrollment->program->type->strategy()->earnedPerVisit($enrollment->program),
+                $actor,
+            );
 
             return $enrollment;
         });

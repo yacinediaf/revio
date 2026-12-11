@@ -3,7 +3,6 @@
 namespace App\Actions;
 
 use App\Enums\LoyaltyEventType;
-use App\Jobs\SyncEnrollmentPass;
 use App\Models\Enrollment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -29,17 +28,11 @@ class RedeemReward
                 ]);
             }
 
-            $cost = $enrollment->program->stamps_required;
-
-            $enrollment->forceFill(['stamps' => $enrollment->stamps - $cost])->save();
-
-            $enrollment->events()->create([
-                'user_id' => $actor->id,
-                'type' => LoyaltyEventType::Redeem,
-                'delta' => -$cost,
-            ]);
-
-            SyncEnrollmentPass::dispatch($enrollment);
+            $enrollment->record(
+                LoyaltyEventType::Redeem,
+                -$enrollment->program->type->strategy()->redemptionCost($enrollment->program),
+                $actor,
+            );
 
             return $enrollment;
         });

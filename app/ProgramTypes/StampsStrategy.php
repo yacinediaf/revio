@@ -32,4 +32,20 @@ class StampsStrategy implements ProgramTypeStrategy
     {
         return $balance >= $program->stamps_required;
     }
+
+    /**
+     * Each visit earns one stamp.
+     */
+    public function earnedPerVisit(Program $program): int
+    {
+        return 1;
+    }
+
+    /**
+     * The reward takes a full card's stamps, so any extra stamps carry over.
+     */
+    public function redemptionCost(Program $program): int
+    {
+        return $program->stamps_required;
+    }
 }

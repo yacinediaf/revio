@@ -19,4 +19,14 @@ interface ProgramTypeStrategy
      * Determine whether the balance is enough to claim the reward.
      */
     public function isRewardReady(Program $program, int $balance): bool;
+
+    /**
+     * What a visit adds to the customer's balance.
+     */
+    public function earnedPerVisit(Program $program): int;
+
+    /**
+     * What claiming the reward takes off the customer's balance.
+     */
+    public function redemptionCost(Program $program): int;
 }
