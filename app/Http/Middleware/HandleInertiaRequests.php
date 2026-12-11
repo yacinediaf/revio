@@ -51,7 +51,7 @@ class HandleInertiaRequests extends Middleware
 
                 return $business === null ? null : $this->businessSummary($business);
             },
-            'businesses' => fn (): array => $request->user()?->businesses()->orderBy('name')->get()
+            'businesses' => fn (): array => $request->user()?->businesses()->orderBy('name')->orderBy('businesses.id')->get()
                 ->map(fn (Business $business): array => $this->businessSummary($business))
                 ->all() ?? [],
             'locale' => $activeLocale->value,

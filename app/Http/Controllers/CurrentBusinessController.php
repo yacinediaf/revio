@@ -12,13 +12,7 @@ class CurrentBusinessController extends Controller
      */
     public function update(CurrentBusinessUpdateRequest $request): RedirectResponse
     {
-        $user = $request->user();
-
-        $business = $user->businesses()->find($request->integer('business_id'));
-
-        abort_if($business === null, 403);
-
-        $user->switchBusiness($business);
+        $request->user()->switchBusiness($request->business());
 
         return back();
     }

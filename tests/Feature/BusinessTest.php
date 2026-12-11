@@ -63,6 +63,32 @@ test('the business logo must be an image', function () {
         ->assertSessionHasErrors(['logo' => 'The logo field must be an image.']);
 });
 
+test('the business logo must be at most 2 MB', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('businesses.store'), [
+            'name' => 'Café des Amis',
+            'default_locale' => 'fr',
+            'logo' => UploadedFile::fake()->image('logo.png')->size(2049),
+        ])
+        ->assertSessionHasErrors(['logo' => 'The logo field must not be greater than 2048 kilobytes.']);
+});
+
+test('the business logo must be a jpg, png or webp image', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('businesses.store'), [
+            'name' => 'Café des Amis',
+            'default_locale' => 'fr',
+            'logo' => UploadedFile::fake()->image('logo.gif'),
+        ])
+        ->assertSessionHasErrors(['logo' => 'The logo field must be a file of type: jpg, jpeg, png, webp.']);
+});
+
 test('a user with no business is sent to create one before using the dashboard', function () {
     $user = User::factory()->create();
 
@@ -139,6 +165,26 @@ test('editing without a new logo keeps the current one', function () {
 
     expect($business->refresh()->logo_path)->toBe($logo);
     Storage::disk('public')->assertExists($logo);
+});
+
+test('staff cannot open the business settings', function () {
+    $user = User::factory()->create();
+    Membership::factory()->staff()->for($user)->create();
+
+    $this->actingAs($user)
+        ->get(route('business.edit'))
+        ->assertForbidden();
+});
+
+test('editing a business validates its details', function () {
+    $user = User::factory()->withBusiness()->create();
+
+    $this->actingAs($user)
+        ->patch(route('business.update'), ['name' => '', 'default_locale' => 'de'])
+        ->assertSessionHasErrors([
+            'name' => 'The name field is required.',
+            'default_locale' => 'The selected default locale is invalid.',
+        ]);
 });
 
 test('staff cannot edit the business details', function () {

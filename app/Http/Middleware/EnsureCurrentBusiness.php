@@ -22,7 +22,9 @@ class EnsureCurrentBusiness
             return to_route('businesses.create');
         }
 
-        $user->switchBusiness($business);
+        if ($request->session()->get($user::CURRENT_BUSINESS_SESSION_KEY) !== $business->id) {
+            $user->switchBusiness($business);
+        }
 
         return $next($request);
     }

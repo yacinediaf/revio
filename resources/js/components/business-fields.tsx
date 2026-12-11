@@ -49,7 +49,7 @@ export default function BusinessFields({
                         className="size-16 rounded-md border object-contain"
                     />
                 )}
-                <Input id="logo" name="logo" type="file" accept="image/*" />
+                <Input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp" />
                 <InputError message={errors.logo} />
             </div>
 

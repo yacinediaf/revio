@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\Locale;
 use App\Enums\MembershipRole;
 use App\Http\Requests\BusinessRequest;
 use App\Models\Business;
@@ -34,7 +33,7 @@ class BusinessController extends Controller
         $business = DB::transaction(function () use ($request, $user): Business {
             $business = Business::create([
                 'name' => $request->validated('name'),
-                'default_locale' => $request->enum('default_locale', Locale::class),
+                'default_locale' => $request->defaultLocale(),
                 'logo_path' => $request->file('logo')?->store('logos', 'public'),
             ]);
 
@@ -81,7 +80,7 @@ class BusinessController extends Controller
 
         $business->fill([
             'name' => $request->validated('name'),
-            'default_locale' => $request->enum('default_locale', Locale::class),
+            'default_locale' => $request->defaultLocale(),
         ]);
 
         if ($request->hasFile('logo')) {

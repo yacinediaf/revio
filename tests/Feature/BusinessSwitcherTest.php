@@ -73,3 +73,11 @@ test('a user removed from their only business is sent to create one', function (
 
     $this->get(route('dashboard'))->assertRedirect(route('businesses.create'));
 });
+
+test('switching without choosing a business is forbidden', function () {
+    $user = User::factory()->withBusiness()->create();
+
+    $this->actingAs($user)
+        ->put(route('current-business.update'))
+        ->assertForbidden();
+});

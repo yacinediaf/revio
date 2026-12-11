@@ -93,14 +93,6 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     }
 
     /**
-     * Determine whether the user is a member of the given business.
-     */
-    public function belongsToBusiness(Business $business): bool
-    {
-        return $this->memberships()->where('business_id', $business->id)->exists();
-    }
-
-    /**
      * Determine whether the user owns the given business.
      */
     public function ownsBusiness(Business $business): bool

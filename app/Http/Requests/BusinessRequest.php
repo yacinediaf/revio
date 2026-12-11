@@ -18,8 +18,16 @@ class BusinessRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'logo' => ['nullable', 'image', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'default_locale' => ['required', 'string', Rule::enum(Locale::class)],
         ];
+    }
+
+    /**
+     * The language the business's customer-facing pages default to.
+     */
+    public function defaultLocale(): Locale
+    {
+        return $this->enum('default_locale', Locale::class);
     }
 }
