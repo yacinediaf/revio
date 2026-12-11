@@ -15,7 +15,7 @@ class LocaleController extends Controller
     {
         $locale = $request->locale();
 
-        $request->session()->put(HandleLocale::SessionKey, $locale->value);
+        $request->session()->put(HandleLocale::SESSION_KEY, $locale->value);
 
         $request->user()?->update(['locale' => $locale]);
 

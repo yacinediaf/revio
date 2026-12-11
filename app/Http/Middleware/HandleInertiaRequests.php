@@ -37,19 +37,22 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $activeLocale = Locale::from(app()->getLocale());
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
             ],
-            'locale' => $locale = app()->getLocale(),
-            'direction' => Locale::from($locale)->direction(),
+            'locale' => $activeLocale->value,
+            'direction' => $activeLocale->direction(),
             'locales' => array_map(
-                fn (Locale $locale): array => ['value' => $locale->value, 'name' => $locale->nativeName()],
+                fn (Locale $option): array => ['value' => $option->value, 'name' => $option->nativeName()],
                 Locale::cases(),
             ),
-            'translations' => Inertia::once(fn (): array => $this->translations($locale))->as("translations.{$locale}"),
+            'translations' => Inertia::once(fn (): array => $this->translations($activeLocale))
+                ->as("translations.{$activeLocale->value}"),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
@@ -59,8 +62,8 @@ class HandleInertiaRequests extends Middleware
      *
      * @return array<string, string>
      */
-    private function translations(string $locale): array
+    private function translations(Locale $locale): array
     {
-        return app('translator')->getLoader()->load($locale, '*', '*');
+        return app('translator')->getLoader()->load($locale->value, '*', '*');
     }
 }

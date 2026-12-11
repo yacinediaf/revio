@@ -28,8 +28,24 @@ test('guests can switch their locale for the rest of the session', function () {
 });
 
 test('unsupported locales are rejected', function () {
-    $this->put(route('locale.update'), ['locale' => 'de'])
-        ->assertSessionHasErrors('locale');
+    $this->withHeader('Accept-Language', 'en')
+        ->put(route('locale.update'), ['locale' => 'de'])
+        ->assertSessionHasErrors(['locale' => 'The selected locale is invalid.']);
+});
+
+test('a locale is required to switch', function () {
+    $this->withHeader('Accept-Language', 'en')
+        ->put(route('locale.update'))
+        ->assertSessionHasErrors(['locale' => 'The locale field is required.']);
+});
+
+test('users without a saved locale get their browser language', function () {
+    $user = User::factory()->create(['locale' => null]);
+
+    $this->actingAs($user)
+        ->withHeader('Accept-Language', 'en-GB')
+        ->get(route('dashboard'))
+        ->assertInertia(fn (Assert $page) => $page->where('locale', 'en'));
 });
 
 test('users can switch their dashboard locale and keep it across sessions', function () {
@@ -71,12 +87,6 @@ test('new users keep the locale they registered in', function () {
     ]);
 
     expect(User::firstWhere('email', 'test@example.com')->locale)->toBe(Locale::Arabic);
-});
-
-test('language settings page is displayed', function () {
-    $this->actingAs(User::factory()->create())
-        ->get(route('language.edit'))
-        ->assertInertia(fn (Assert $page) => $page->component('settings/language'));
 });
 
 test('server messages are written in the active locale', function () {

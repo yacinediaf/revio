@@ -17,7 +17,7 @@ enum Locale: string
     }
 
     /**
-     * The locale codes, with the fallback first.
+     * The supported locale codes.
      *
      * @return list<string>
      */

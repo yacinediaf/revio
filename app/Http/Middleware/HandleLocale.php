@@ -14,7 +14,7 @@ class HandleLocale
     /**
      * The session key holding a visitor's chosen locale.
      */
-    public const string SessionKey = 'locale';
+    public const string SESSION_KEY = 'locale';
 
     /**
      * Apply the locale chosen by the user, the session or the browser, in that order.
@@ -37,7 +37,17 @@ class HandleLocale
     private function resolveLocale(Request $request): Locale
     {
         return $request->user()->locale
-            ?? Locale::tryFrom((string) $request->session()->get(self::SessionKey))
-            ?? Locale::from($request->getPreferredLanguage(Locale::values()) ?? Locale::fallback()->value);
+            ?? Locale::tryFrom((string) $request->session()->get(self::SESSION_KEY))
+            ?? Locale::from($request->getPreferredLanguage($this->supportedLocalesWithFallbackFirst()) ?? Locale::fallback()->value);
+    }
+
+    /**
+     * The supported locale codes, led by the fallback, which the browser negotiation picks when nothing matches.
+     *
+     * @return list<string>
+     */
+    private function supportedLocalesWithFallbackFirst(): array
+    {
+        return array_values(array_unique([Locale::fallback()->value, ...Locale::values()]));
     }
 }
