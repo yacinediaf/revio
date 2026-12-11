@@ -17,6 +17,14 @@ enum Locale: string
     }
 
     /**
+     * The locale the current request is served in.
+     */
+    public static function current(): self
+    {
+        return self::from(app()->getLocale());
+    }
+
+    /**
      * The supported locale codes.
      *
      * @return list<string>

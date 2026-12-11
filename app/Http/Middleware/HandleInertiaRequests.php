@@ -38,7 +38,7 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $activeLocale = Locale::from(app()->getLocale());
+        $activeLocale = Locale::current();
 
         return [
             ...parent::share($request),

@@ -24,7 +24,7 @@ class ProgramController extends Controller
 
         Gate::authorize('managePrograms', $business);
 
-        $locale = Locale::from(app()->getLocale());
+        $locale = Locale::current();
 
         return Inertia::render('programs/index', [
             'programs' => $business->programs()

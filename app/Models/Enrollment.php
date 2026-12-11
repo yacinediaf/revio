@@ -34,21 +34,13 @@ class Enrollment extends Model
     use HasFactory;
 
     /**
-     * The attributes a new enrollment starts with.
-     *
-     * @var array<string, mixed>
-     */
-    protected $attributes = [
-        'stamps' => 0,
-        'wallet_status' => 'not_saved',
-    ];
-
-    /**
-     * Give every new enrollment an unguessable pass token.
+     * Give every new enrollment an empty card, not yet saved to a wallet, and an unguessable pass token.
      */
     protected static function booted(): void
     {
         static::creating(function (Enrollment $enrollment): void {
+            $enrollment->stamps ??= 0;
+            $enrollment->wallet_status ??= WalletStatus::NotSaved;
             $enrollment->pass_token ??= Str::random(40);
         });
     }

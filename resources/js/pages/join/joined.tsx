@@ -12,6 +12,20 @@ type Props = {
 
 export default function JoinedProgram({ program, card }: Props) {
     const { t } = useTranslation();
+    const walletNotice =
+        card.wallet === 'google'
+            ? {
+                  title: t('Google Wallet'),
+                  description: t(
+                      'Your card will be ready to save to Google Wallet very soon.',
+                  ),
+              }
+            : {
+                  title: t('Apple Wallet is coming soon'),
+                  description: t(
+                      "You're registered. Until then, give your phone number at the counter to collect your stamps.",
+                  ),
+              };
 
     return (
         <JoinShell program={program}>
@@ -33,19 +47,9 @@ export default function JoinedProgram({ program, card }: Props) {
 
                 <Alert>
                     <Wallet />
-                    <AlertTitle>
-                        {card.wallet === 'google'
-                            ? t('Google Wallet')
-                            : t('Apple Wallet is coming soon')}
-                    </AlertTitle>
+                    <AlertTitle>{walletNotice.title}</AlertTitle>
                     <AlertDescription>
-                        {card.wallet === 'google'
-                            ? t(
-                                  'Your card will be ready to save to Google Wallet very soon.',
-                              )
-                            : t(
-                                  "You're registered. Until then, give your phone number at the counter to collect your stamps.",
-                              )}
+                        {walletNotice.description}
                     </AlertDescription>
                 </Alert>
             </div>

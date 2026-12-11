@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('pass_token', 64)->unique();
             $table->unsignedInteger('stamps')->default(0);
             $table->string('wallet');
-            $table->string('wallet_status')->default('not_saved');
+            $table->string('wallet_status');
             $table->string('google_object_id')->nullable();
             $table->timestamp('last_stamped_at')->nullable();
             $table->timestamps();

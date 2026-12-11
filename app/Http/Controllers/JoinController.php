@@ -56,7 +56,7 @@ class JoinController extends Controller
             $program,
             $request->fullName(),
             $request->phoneNumber(),
-            Locale::from(app()->getLocale()),
+            Locale::current(),
             JoinDevice::fromRequest($request)->wallet(),
         );
 
@@ -66,7 +66,7 @@ class JoinController extends Controller
             ]);
         }
 
-        $request->session()->put(self::SESSION_KEY.'.'.$program->id, $enrollment->id);
+        $request->session()->put($this->joinedEnrollmentSessionKey($program), $enrollment->id);
 
         return to_route('join.card', $program);
     }
@@ -78,7 +78,7 @@ class JoinController extends Controller
     {
         $enrollment = $program->enrollments()
             ->with('customer')
-            ->whereKey($request->session()->get(self::SESSION_KEY.'.'.$program->id))
+            ->whereKey($request->session()->get($this->joinedEnrollmentSessionKey($program)))
             ->first();
 
         if ($enrollment === null) {
@@ -87,7 +87,7 @@ class JoinController extends Controller
 
         return Inertia::render('join/joined', [
             'program' => $this->programSummary($program),
-            'card' => $this->cardSummary($enrollment),
+            'card' => $this->cardSummary($program, $enrollment),
         ]);
     }
 
@@ -108,7 +108,7 @@ class JoinController extends Controller
      */
     private function programSummary(Program $program): array
     {
-        $locale = Locale::from(app()->getLocale());
+        $locale = Locale::current();
 
         return [
             'slug' => $program->slug,
@@ -126,15 +126,21 @@ class JoinController extends Controller
      *
      * @return array{customer_name: string, stamps: int, progress: string, wallet: string}
      */
-    private function cardSummary(Enrollment $enrollment): array
+    private function cardSummary(Program $program, Enrollment $enrollment): array
     {
-        $program = $enrollment->program;
-
         return [
             'customer_name' => $enrollment->customer->full_name,
             'stamps' => $enrollment->stamps,
-            'progress' => $program->type->strategy()->progressText($program, $enrollment->stamps, Locale::from(app()->getLocale())),
+            'progress' => $program->type->strategy()->progressText($program, $enrollment->stamps, Locale::current()),
             'wallet' => $enrollment->wallet->value,
         ];
+    }
+
+    /**
+     * The session key holding the id of the card the visitor got by joining the given program.
+     */
+    private function joinedEnrollmentSessionKey(Program $program): string
+    {
+        return self::SESSION_KEY.'.'.$program->id;
     }
 }
