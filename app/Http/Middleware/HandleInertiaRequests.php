@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\Locale;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -41,7 +43,24 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'locale' => $locale = app()->getLocale(),
+            'direction' => Locale::from($locale)->direction(),
+            'locales' => array_map(
+                fn (Locale $locale): array => ['value' => $locale->value, 'name' => $locale->nativeName()],
+                Locale::cases(),
+            ),
+            'translations' => Inertia::once(fn (): array => $this->translations($locale))->as("translations.{$locale}"),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * The JSON translation strings of the given locale, keyed by their English source text.
+     *
+     * @return array<string, string>
+     */
+    private function translations(string $locale): array
+    {
+        return app('translator')->getLoader()->load($locale, '*', '*');
     }
 }

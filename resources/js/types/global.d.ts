@@ -1,4 +1,10 @@
 import type { Auth } from '@/types/auth';
+import type {
+    Locale,
+    LocaleOption,
+    TextDirection,
+    Translations,
+} from '@/types/i18n';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -11,6 +17,10 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            locale: Locale;
+            direction: TextDirection;
+            locales: LocaleOption[];
+            translations: Translations;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };
