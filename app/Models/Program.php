@@ -116,6 +116,8 @@ class Program extends Model
 
     /**
      * The absolute URL customers open, through the join QR, to get the loyalty card.
+     *
+     * Printed QR codes carry this URL, so the public join route must serve `join/{slug}` and never move.
      */
     public function joinUrl(): string
     {

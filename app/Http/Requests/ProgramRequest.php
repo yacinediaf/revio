@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\Locale;
 use App\Enums\ProgramType;
 use App\Models\Business;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -29,14 +30,8 @@ class ProgramRequest extends FormRequest
     {
         return [
             'type' => $this->isMethod('POST') ? ['required', Rule::enum(ProgramType::class)] : ['prohibited'],
-            'name' => ['required', 'array:fr,ar,en'],
-            'name.fr' => ['required', 'string', 'max:60'],
-            'name.ar' => ['nullable', 'string', 'max:60'],
-            'name.en' => ['nullable', 'string', 'max:60'],
-            'reward_text' => ['required', 'array:fr,ar,en'],
-            'reward_text.fr' => ['required', 'string', 'max:120'],
-            'reward_text.ar' => ['nullable', 'string', 'max:120'],
-            'reward_text.en' => ['nullable', 'string', 'max:120'],
+            ...$this->translationRules('name', maxLength: 60),
+            ...$this->translationRules('reward_text', maxLength: 120),
             'background_color' => ['required', 'string', 'hex_color', 'size:7'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
@@ -44,6 +39,26 @@ class ProgramRequest extends FormRequest
             'stamps_required' => ['required', 'integer', 'between:1,50'],
             'stamp_cooldown_minutes' => ['required', 'integer', 'min:0', 'max:525600'],
         ];
+    }
+
+    /**
+     * The rules of a localized field: a text per supported locale, required only in the fallback locale.
+     *
+     * @return array<string, array<int, string>>
+     */
+    private function translationRules(string $field, int $maxLength): array
+    {
+        $rules = [$field => ['required', 'array:'.implode(',', Locale::values())]];
+
+        foreach (Locale::cases() as $locale) {
+            $rules["{$field}.{$locale->value}"] = [
+                $locale === Locale::fallback() ? 'required' : 'nullable',
+                'string',
+                "max:{$maxLength}",
+            ];
+        }
+
+        return $rules;
     }
 
     /**
