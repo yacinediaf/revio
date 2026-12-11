@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
+use App\Http\Middleware\EnsureCurrentBusiness;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +28,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
 
     Route::inertia('settings/language', 'settings/language')->name('language.edit');
+
+    Route::middleware(EnsureCurrentBusiness::class)->group(function () {
+        Route::get('settings/business', [BusinessController::class, 'edit'])->name('business.edit');
+        Route::patch('settings/business', [BusinessController::class, 'update'])->name('business.update');
+    });
 });
 
 Route::get('.well-known/passkey-endpoints', function () {

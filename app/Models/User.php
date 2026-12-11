@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\Locale;
+use App\Enums\MembershipRole;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -38,6 +41,11 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
+     * The session key holding the id of the business the user is working in.
+     */
+    public const string CURRENT_BUSINESS_SESSION_KEY = 'current_business_id';
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -58,5 +66,68 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     public function preferredLocale(): ?string
     {
         return $this->locale?->value;
+    }
+
+    /**
+     * The user's memberships in businesses.
+     *
+     * @return HasMany<Membership, $this>
+     */
+    public function memberships(): HasMany
+    {
+        return $this->hasMany(Membership::class);
+    }
+
+    /**
+     * The businesses the user belongs to, with their role in each.
+     *
+     * @return BelongsToMany<Business, $this, Membership, 'membership'>
+     */
+    public function businesses(): BelongsToMany
+    {
+        return $this->belongsToMany(Business::class, 'memberships')
+            ->using(Membership::class)
+            ->as('membership')
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    /**
+     * Determine whether the user is a member of the given business.
+     */
+    public function belongsToBusiness(Business $business): bool
+    {
+        return $this->memberships()->where('business_id', $business->id)->exists();
+    }
+
+    /**
+     * Determine whether the user owns the given business.
+     */
+    public function ownsBusiness(Business $business): bool
+    {
+        return $this->memberships()
+            ->where('business_id', $business->id)
+            ->where('role', MembershipRole::Owner)
+            ->exists();
+    }
+
+    /**
+     * The business the user is working in: the one chosen in the session,
+     * or their first business when that choice is missing or no longer theirs.
+     */
+    public function currentBusiness(): ?Business
+    {
+        $chosenBusinessId = session(self::CURRENT_BUSINESS_SESSION_KEY);
+
+        return ($chosenBusinessId === null ? null : $this->businesses()->whereKey($chosenBusinessId)->first())
+            ?? $this->businesses()->oldest('memberships.created_at')->oldest('businesses.id')->first();
+    }
+
+    /**
+     * Make the given business the one the user is working in.
+     */
+    public function switchBusiness(Business $business): void
+    {
+        session()->put(self::CURRENT_BUSINESS_SESSION_KEY, $business->id);
     }
 }

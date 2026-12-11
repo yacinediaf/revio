@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { BusinessSummary } from '@/types/business';
 import type {
     Locale,
     LocaleOption,
@@ -17,6 +18,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            currentBusiness: BusinessSummary | null;
+            businesses: BusinessSummary[];
             locale: Locale;
             direction: TextDirection;
             locales: LocaleOption[];

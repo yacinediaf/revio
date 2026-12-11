@@ -92,10 +92,13 @@ return [
     */
 
     'attributes' => [
+        'business_id' => 'النشاط التجاري',
         'code' => 'الرمز',
         'current_password' => 'كلمة المرور الحالية',
+        'default_locale' => 'اللغة الافتراضية',
         'email' => 'البريد الإلكتروني',
         'locale' => 'اللغة',
+        'logo' => 'الشعار',
         'name' => 'الاسم',
         'password' => 'كلمة المرور',
         'password_confirmation' => 'تأكيد كلمة المرور',

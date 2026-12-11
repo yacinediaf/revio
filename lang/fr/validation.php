@@ -92,10 +92,13 @@ return [
     */
 
     'attributes' => [
+        'business_id' => 'entreprise',
         'code' => 'code',
         'current_password' => 'mot de passe actuel',
+        'default_locale' => 'langue par défaut',
         'email' => 'adresse e-mail',
         'locale' => 'langue',
+        'logo' => 'logo',
         'name' => 'nom',
         'password' => 'mot de passe',
         'password_confirmation' => 'confirmation du mot de passe',

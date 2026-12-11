@@ -40,7 +40,7 @@ test('a locale is required to switch', function () {
 });
 
 test('users without a saved locale get their browser language', function () {
-    $user = User::factory()->create(['locale' => null]);
+    $user = User::factory()->withBusiness()->create(['locale' => null]);
 
     $this->actingAs($user)
         ->withHeader('Accept-Language', 'en-GB')
@@ -49,7 +49,7 @@ test('users without a saved locale get their browser language', function () {
 });
 
 test('users can switch their dashboard locale and keep it across sessions', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->withBusiness()->create();
 
     $this->actingAs($user)
         ->from(route('dashboard'))
