@@ -118,7 +118,8 @@ test('revoked invitations are rejected', function () {
         ->delete(route('invitations.destroy', $invitation))
         ->assertRedirect(route('staff.index'));
 
-    $this->actingAs($invitee)->get($url)->assertNotFound();
+    $this->actingAs($invitee)->get($url)
+        ->assertInertia(fn (Assert $page) => $page->component('invitations/invalid'));
     $this->actingAs($invitee)->post(route('invitations.accept', $invitation->token))->assertNotFound();
 
     expect($invitee->memberships()->exists())->toBeFalse();

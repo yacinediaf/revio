@@ -101,6 +101,16 @@ test('an email that is already a member or already invited cannot be invited aga
     expect(Invitation::count())->toBe(1);
 });
 
+test('a member whose stored email has capitals cannot be invited again', function () {
+    $owner = User::factory()->withBusiness()->create();
+    $staff = User::factory()->create(['email' => 'Amine@Example.com']);
+    Membership::factory()->staff()->for($owner->businesses()->sole())->for($staff)->create();
+
+    $this->actingAs($owner)
+        ->post(route('invitations.store'), ['email' => 'amine@example.com'])
+        ->assertSessionHasErrors(['email' => 'This person is already a member of the business.']);
+});
+
 test('an invitation needs a valid email', function () {
     $owner = User::factory()->withBusiness()->create();
 

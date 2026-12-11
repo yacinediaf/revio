@@ -55,7 +55,7 @@ class InvitationRequest extends FormRequest
                 $business = $this->business();
                 $email = $this->email();
 
-                if ($business->users()->where('email', $email)->exists()) {
+                if ($business->users()->whereRaw('lower(email) = ?', [$email])->exists()) {
                     $validator->errors()->add('email', __('This person is already a member of the business.'));
                 } elseif ($business->invitations()->pending()->where('email', $email)->exists()) {
                     $validator->errors()->add('email', __('This email has already been invited.'));

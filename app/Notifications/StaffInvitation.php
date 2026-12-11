@@ -4,10 +4,11 @@ namespace App\Notifications;
 
 use App\Models\Invitation;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class StaffInvitation extends Notification
+class StaffInvitation extends Notification implements ShouldQueue
 {
     use Queueable;
 

@@ -36,7 +36,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('settings/business', [BusinessController::class, 'update'])->name('business.update');
 
         Route::get('settings/staff', [StaffController::class, 'index'])->name('staff.index');
-        Route::post('settings/staff/invitations', [InvitationController::class, 'store'])->name('invitations.store');
+        Route::post('settings/staff/invitations', [InvitationController::class, 'store'])
+            ->middleware('throttle:10,1')
+            ->name('invitations.store');
         Route::delete('settings/staff/invitations/{invitation}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
         Route::delete('settings/staff/{membership}', [StaffController::class, 'destroy'])->name('staff.destroy');
     });

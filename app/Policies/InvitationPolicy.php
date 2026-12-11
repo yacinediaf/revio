@@ -21,6 +21,6 @@ class InvitationPolicy
      */
     public function delete(User $user, Invitation $invitation): bool
     {
-        return $user->ownsBusiness($invitation->business);
+        return $user->can('manageStaff', $invitation->business);
     }
 }

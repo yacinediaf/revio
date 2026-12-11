@@ -15,6 +15,6 @@ class MembershipPolicy
     public function delete(User $user, Membership $membership): bool
     {
         return $membership->role === MembershipRole::Staff
-            && $user->ownsBusiness($membership->business);
+            && $user->can('manageStaff', $membership->business);
     }
 }

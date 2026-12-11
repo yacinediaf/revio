@@ -32,7 +32,6 @@ class StaffController extends Controller
                     'id' => $membership->id,
                     'name' => $membership->user->name,
                     'email' => $membership->user->email,
-                    'joined_at' => $membership->created_at?->toIso8601String(),
                 ]),
             'invitations' => $business->invitations()
                 ->pending()

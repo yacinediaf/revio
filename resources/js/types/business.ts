@@ -19,7 +19,6 @@ export type StaffMember = {
     id: number;
     name: string;
     email: string;
-    joined_at: string | null;
 };
 
 export type PendingInvitation = {
