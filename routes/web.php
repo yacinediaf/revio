@@ -2,13 +2,24 @@
 
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\CurrentBusinessController;
+use App\Http\Controllers\InvitationAcceptanceController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Middleware\EnsureCurrentBusiness;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::inertia('/', 'welcome')->name('home');
 
 Route::put('locale', [LocaleController::class, 'update'])->name('locale.update');
+
+Route::get('invitations/{invitation:token}', [InvitationAcceptanceController::class, 'show'])
+    ->middleware('signed')
+    ->missing(fn () => Inertia::render('invitations/invalid'))
+    ->name('invitations.show');
+
+Route::post('invitations/{invitation:token}/accept', [InvitationAcceptanceController::class, 'store'])
+    ->middleware('auth')
+    ->name('invitations.accept');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('businesses/create', [BusinessController::class, 'create'])->name('businesses.create');

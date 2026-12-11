@@ -14,3 +14,21 @@ export type BusinessDetails = {
     logo_url: string | null;
     default_locale: Locale;
 };
+
+export type StaffMember = {
+    id: number;
+    name: string;
+    email: string;
+};
+
+export type PendingInvitation = {
+    id: number;
+    email: string;
+    expires_at: string;
+};
+
+export type InvitationDetails = {
+    token: string;
+    business_name: string;
+    email: string;
+};
