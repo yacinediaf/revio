@@ -1,3 +1,4 @@
+import type { GlobalEvent } from '@inertiajs/core';
 import { createInertiaApp, router } from '@inertiajs/react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -40,9 +41,15 @@ void createInertiaApp({
 // This will set light / dark mode on load...
 initializeTheme();
 
-// This keeps the document's language and direction in sync after a language switch...
-router.on('navigate', (event) => {
+// This keeps the document's language and direction in sync with the active locale.
+// `success` covers same-URL visits such as a language switch, which Inertia
+// treats as history replaces and so never fires `navigate` for; `navigate`
+// covers browser back and forward...
+const syncDocumentLocale = (event: GlobalEvent<'success' | 'navigate'>) => {
     const { locale, direction } = event.detail.page.props;
 
     applyDocumentLocale(locale, direction);
-});
+};
+
+router.on('success', syncDocumentLocale);
+router.on('navigate', syncDocumentLocale);
