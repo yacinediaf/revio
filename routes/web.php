@@ -4,6 +4,9 @@ use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\CurrentBusinessController;
 use App\Http\Controllers\InvitationAcceptanceController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\ProgramPosterController;
+use App\Http\Controllers\ProgramQrCodeController;
 use App\Http\Middleware\EnsureCurrentBusiness;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,6 +31,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware(EnsureCurrentBusiness::class)->group(function () {
         Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
+        Route::resource('programs', ProgramController::class)->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::get('programs/{program}/qr.{format}', [ProgramQrCodeController::class, 'show'])->name('programs.qr');
+        Route::get('programs/{program}/poster', [ProgramPosterController::class, 'show'])->name('programs.poster');
     });
 });
 

@@ -40,6 +40,7 @@ return [
     'exists' => 'La valeur sélectionnée pour :attribute est invalide.',
     'file' => 'Le champ :attribute doit être un fichier.',
     'filled' => 'Le champ :attribute doit avoir une valeur.',
+    'hex_color' => 'Le champ :attribute doit être une couleur hexadécimale valide.',
     'image' => 'Le champ :attribute doit être une image.',
     'in' => 'La valeur sélectionnée pour :attribute est invalide.',
     'integer' => 'Le champ :attribute doit être un nombre entier.',
